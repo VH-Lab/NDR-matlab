@@ -23,8 +23,11 @@ function tf = sonpipe(varargin)
 %       python3.14 / python3 / python).
 %
 %   ndr.setup.sonpipe('install', true, 'source', SPEC)
-%       pip source to install (default 'sonpipe'; e.g. a
-%       'git+https://github.com/VH-Lab/sonpipe.git' spec before a PyPI release).
+%       pip source to install. sonpipe is not on PyPI, so the default is the
+%       GitHub source archive of the main branch
+%       ('https://github.com/VH-Lab/sonpipe/archive/refs/heads/main.zip'),
+%       which needs no git on the machine. Any pip spec works, e.g.
+%       'git+https://github.com/VH-Lab/sonpipe.git@<tag>' or a local path.
 %
 %   ndr.setup.sonpipe('executable', CMD)
 %       Record CMD as the command NDR should use to invoke sonpipe (for example
@@ -52,7 +55,7 @@ function tf = sonpipe(varargin)
 %
 %   See also: ndr.format.ced.sonpipe.executable, ndr.format.ced.isSON64
 
-	opts = struct('executable', '', 'install', false, 'source', 'sonpipe', 'python', '');
+	opts = struct('executable', '', 'install', false, 'source', ndr_sonpipe_default_source(), 'python', '');
 	i = 1;
 	while i <= numel(varargin)
 		name = varargin{i};
@@ -86,6 +89,13 @@ function tf = sonpipe(varargin)
 	else
 		printInstructions();
 	end
+end
+
+function src = ndr_sonpipe_default_source()
+	% sonpipe is not published on PyPI, so 'pip install sonpipe' fails with
+	% "No matching distribution found". Install from GitHub's source archive,
+	% which pip can fetch without git being installed (common on Windows).
+	src = 'https://github.com/VH-Lab/sonpipe/archive/refs/heads/main.zip';
 end
 
 function [tf, exe] = detect()
