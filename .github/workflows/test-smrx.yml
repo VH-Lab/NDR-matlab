@@ -81,10 +81,9 @@ jobs:
             % MATLAB dependencies (vlt, used by the reader).
             matbox.installRequirements(fullfile(pwd, "tools"));
 
-            % Dogfood the non-interactive installer. sonpipe is not yet on PyPI,
-            % so install from the repo; drop the 'source' argument once released.
-            ok = ndr.setup.sonpipe('install', true, ...
-                'source', 'git+https://github.com/VH-Lab/sonpipe.git');
+            % Dogfood the non-interactive installer exactly as users run it,
+            % with the default source (sonpipe's GitHub archive; it is not on PyPI).
+            ok = ndr.setup.sonpipe('install', true);
             assert(ok, 'ndr.setup.sonpipe(''install'', true) failed');
 
             results = runtests('ndr.unittest.format.ced.TestSonpipeIntegration', ...
